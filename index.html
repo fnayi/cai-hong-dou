@@ -297,6 +297,67 @@
       .color-btn.selected { transform: translateY(-6px) scale(1.1); outline: 3px solid var(--ink); outline-offset: 3px; }
       .color-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: inset -6px -6px 0 rgba(0,0,0,.18), 1px 1px 0 var(--ink); }
 
+      /* 攻击选色：糖果光泽圆豆（深描边、左上高光、饱和浓郁、白字轻描边） */
+      .color-btn[data-action="selectAttack"] {
+        border: 3px solid #5a241c;
+        color: #fff; font-size: 21px;
+        -webkit-text-stroke: .6px rgba(90,36,28,.45);
+        text-shadow: 0 2px 3px rgba(90,36,28,.45);
+        box-shadow:
+          inset 0 -8px 11px rgba(0,0,0,.30),
+          inset 0 6px 8px rgba(255,255,255,.50),
+          inset -6px 0 9px rgba(0,0,0,.14),
+          0 4px 7px rgba(110,42,34,.38);
+      }
+      .color-btn[data-action="selectAttack"]::before {
+        top: 9%; left: 13%; width: 36%; height: 23%;
+        border-radius: 50%; transform: rotate(-24deg);
+        background: radial-gradient(ellipse at center, rgba(255,255,255,.98) 0%, rgba(255,255,255,.55) 55%, rgba(255,255,255,0) 100%);
+        box-shadow: none;
+      }
+      .color-btn[data-action="selectAttack"]::after {
+        content: ""; position: absolute; top: 31%; left: 20%;
+        width: 6px; height: 6px; border-radius: 50%;
+        background: rgba(255,255,255,.85);
+      }
+      .color-btn[data-action="selectAttack"].red {
+        background: radial-gradient(circle at 32% 25%, #ff8a70 0%, #f04a32 36%, #d92c1e 64%, #a81a12 100%);
+      }
+      .color-btn[data-action="selectAttack"].yellow {
+        color: #fff;
+        -webkit-text-stroke: .7px rgba(122,77,0,.55);
+        text-shadow: 0 2px 3px rgba(122,77,0,.55);
+        background: radial-gradient(circle at 32% 25%, #ffe08a 0%, #ffbe2e 38%, #f09c12 66%, #c77408 100%);
+      }
+      .color-btn[data-action="selectAttack"].blue {
+        background: radial-gradient(circle at 32% 25%, #7db9f2 0%, #3d8bdb 38%, #256fc0 66%, #174f96 100%);
+      }
+      .color-btn[data-action="selectAttack"].green {
+        background: radial-gradient(circle at 32% 25%, #7ed99a 0%, #3cb45f 38%, #1f9d4d 66%, #13703a 100%);
+      }
+      .color-btn[data-action="selectAttack"].pink {
+        background: radial-gradient(circle at 32% 25%, #ffc2d9 0%, #ff7fab 38%, #f4528c 66%, #d12f6b 100%);
+      }
+      .color-btn[data-action="selectAttack"]:active:not(:disabled) {
+        transform: translateY(1px) scale(.97);
+        box-shadow:
+          inset 0 -5px 8px rgba(0,0,0,.32),
+          inset 0 5px 7px rgba(255,255,255,.45),
+          inset -5px 0 8px rgba(0,0,0,.14),
+          0 2px 4px rgba(110,42,34,.38);
+      }
+      .color-btn[data-action="selectAttack"].selected {
+        transform: translateY(-7px) scale(1.14);
+        outline: none;
+        box-shadow:
+          inset 0 -8px 11px rgba(0,0,0,.30),
+          inset 0 6px 8px rgba(255,255,255,.55),
+          inset -6px 0 9px rgba(0,0,0,.14),
+          0 0 0 3px #fff7e3,
+          0 0 0 6.5px var(--gold),
+          0 9px 13px rgba(110,42,34,.45);
+      }
+
       /* ---------- 首页 ---------- */
       .hero { text-align: center; padding: 14px 4px 2px; }
       .hero .bean-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
@@ -711,6 +772,18 @@
       }
       .target-chip.selected { background: var(--gold); transform: translateY(-3px); outline: 2.5px solid var(--ink); outline-offset: 2px; }
       .target-chip:disabled { opacity: .38; }
+      /* 多人时砰砰在屏幕中央响，不绑任何人的窗口 */
+      .fx-pong {
+        position: absolute; line-height: 1; font-family: var(--pixel); font-weight: 900;
+        text-align: center; pointer-events: none;
+        text-shadow: 2.5px 2.5px 0 #fff7e3, -1.5px -1.5px 0 #fff7e3, 1.5px -1.5px 0 #fff7e3, -1.5px 1.5px 0 #fff7e3;
+      }
+      .peek-row { margin-top: 10px; }
+      .peek-result {
+        margin-top: 10px; padding: 10px 12px; text-align: center; font-weight: 900;
+        background: #fff7e3; border: 2.5px dashed var(--ink); border-radius: 4px;
+      }
+      .peek-note { margin: 7px 0 0 !important; text-align: center; font-size: 12.5px; opacity: .75; font-weight: 700; }
       /* 人数自适应：3 人右侧两窗并排、豆子放大；4 人第三窗居中 */
       .mp-board.count-3 .mp-bots > section { --bean: clamp(11px, 1.8dvh, 16px); }
       .mp-board.count-4 .mp-bots > section:last-child {
@@ -1524,7 +1597,8 @@
         }
         var names = ['豆豆', '糖糖', '团团', '圆圆'].slice(0, lobbyCount - 1);
         return '你 + ' + names.join('、') + '，' + lobbyCount +
-          ' 人混战：随机排列，轮流选目标再选颜色攻击，豆吃完出局，最后剩一人赢。';
+          ' 人混战：随机排列，轮流选目标再选颜色攻击，豆吃完出局，最后剩一人赢。' +
+          '你的回合可消耗自己1颗豆，查任意一人还剩几颗。';
       }
       function lobbyStartLabel() {
         return lobbyCount === 2 ? '开始游戏 · 双人决斗'
@@ -1557,7 +1631,8 @@
         ['#d93a2b', '每人20颗豆，五色各4颗，排成一列藏好。'],
         ['#f0b93e', '轮流选一种颜色攻击，对方的豆从最下面开始消失，吃到攻击色为止（没有这个颜色就不吃）。'],
         ['#5b84b8', '20秒不选，系统替你选。'],
-        ['#4f9a6a', '谁的豆先被吃完，谁输。']
+        ['#4f9a6a', '谁的豆先被吃完，谁输。'],
+        ['#e58bb1', '3–5人混战：你的回合可消耗自己最底下1颗豆，查任意一人还剩几颗，每轮一次。']
       ];
       document.getElementById('rulesList').innerHTML = RULES.map(function (r) {
         return '<li><span class="dot" style="background:' + r[0] + '"></span><span>' + r[1] + '</span></li>';
@@ -2621,7 +2696,7 @@
               '<span class="left">×' + left + '</span></button>';
           }
           return '<button type="button" class="color-btn ' + c.id + (selectedAttack === c.id ? ' selected' : '') +
-            '" data-action="selectAttack" data-id="' + c.id + '" style="background:' + c.hex +
+            '" data-action="selectAttack" data-id="' + c.id +
             '" aria-label="攻击' + c.name + '色" aria-pressed="' + (selectedAttack === c.id) + '">' + c.name + '</button>';
         }).join('') + '</div>';
       }
@@ -3707,6 +3782,38 @@
             mpAttack(0, mp.selectedTarget, mpColor);
           }
         }
+        else if (action === 'mpPeekAsk') {
+          if (!mp || typeof mpCanPeek !== 'function' || !mpCanPeek()) return;
+          mpPeekTarget = (mp.players[mp.selectedTarget] && mp.players[mp.selectedTarget].alive &&
+              mp.selectedTarget !== 0)
+            ? mp.selectedTarget
+            : mp.players.map(function (p, i) { return i; })
+                .filter(function (i) { return i !== 0 && mp.players[i].alive; })[0];
+          sfx('click'); confirmKind = 'peek'; render();
+        }
+        else if (action === 'mpPeekTarget') {
+          mpPeekTarget = parseInt(btn.getAttribute('data-idx'), 10);
+          sfx('select', { index: mpPeekTarget }); render();
+        }
+        else if (action === 'mpPeekConfirm') {
+          if (!mp || mp.phase !== 'attack' || mp.turn !== 0) { confirmKind = null; render(); return; }
+          confirmKind = null;
+          if (mp.online === 'guest') {
+            mpPeekPending = mp.turnId;
+            olSendIntent({ action: 'peek', target: mp.seatMap[mpPeekTarget] });
+            render();
+          } else {
+            var peekRect = mpBottomBeanRect();
+            var peekEaten = mp.players[0].beans[0];
+            var peekInfo = mpPeek(0, mpPeekTarget);
+            if (peekInfo) {
+              sfx('ding');
+              if (peekEaten) spawnEatFx(peekRect, colorById[peekEaten].hex, false);
+              toast(mpName(peekInfo.target) + '还剩 ' + peekInfo.count + ' 颗');
+            }
+            render();
+          }
+        }
         else if (action === 'mpTrust') {
           sfx('trust');
           if (mp && mp.online === 'guest') { olSendIntent({ action: 'trust' }); render(); }
@@ -3836,6 +3943,82 @@
       var mp = null, mpGen = 0, mpTimers = [], mpAuto = null;
       var mpReplayStep = -1, mpReplayPlaying = false, mpReplayTimer = null;
       var mpCountdownDeadline = 0, mpCountdownId = null;
+      var mpPeekTarget = 1, mpPeekPending = -1;
+      // 多人（3–5）时攻击只对攻击方和被攻方公开：本机玩家（座位 0）若是旁观者，
+      // 只看到攻击者正在攻击，看不到目标和颜色。双人局两人都在场内，不遮。
+      function mpBlind() { return !!mp && mp.count >= 3; }
+      function mpInvolved(attacker, target) {
+        return !mpBlind() || attacker === 0 || target === 0;
+      }
+      function mpDisplayMessage() {
+        var atk = mp.currentAttack, lr = mp.lastRound;
+        if (mp.phase === 'defend' && atk && !mpInvolved(atk.attacker, atk.target)) {
+          return [mpName(atk.attacker) + ' 正在攻击……', ''];
+        }
+        if ((mp.phase === 'trust' || mp.phase === 'monitor_result') && lr &&
+            !mpInvolved(lr.attacker, lr.target)) {
+          return [mpName(lr.attacker) + ' ……', mp.players[0].alive ? '' : '你已出局，观战中。'];
+        }
+        return [mp.message, mp.sub];
+      }
+      // 查剩余（仅 3–5 人）：自己回合消耗最底下 1 颗，查任意一人剩余颗数，每回合一次。
+      // 结果只存在 peekInfo 里，渲染/下发时只给查询者本人看。
+      function mpPeekUsed() {
+        return !!(mp && mp.peekInfo && mp.peekInfo.turnId === mp.turnId);
+      }
+      function mpCanPeek() {
+        return !!mp && mp.count >= 3 && mp.phase === 'attack' && mp.turn === 0 &&
+          mp.players[0].alive && mp.players[0].beans.length >= 2 && !mpPeekUsed() &&
+          mpPeekPending !== mp.turnId;
+      }
+      function mpPeek(seat, target) {
+        if (!mp || mp.count < 3 || mp.phase !== 'attack' || mp.turn !== seat) return null;
+        var p = mp.players[seat], t = mp.players[target];
+        if (!p || !t || !p.alive || !t.alive || target === seat) return null;
+        if (p.beans.length < 2 || mpPeekUsed()) return null;
+        var eaten = p.beans.shift(); // 从最底下消耗
+        var info = { seat: seat, target: target, count: t.beans.length,
+                     eaten: eaten, turnId: mp.turnId };
+        mp.peekInfo = info;
+        mp.pendingPeek = info; // 随这一攻进历史，终局复盘时公开
+        return info;
+      }
+      function mpPeekResultHtml() {
+        if (!mpPeekUsed() || !mp.peekInfo || mp.peekInfo.seat !== 0) return '';
+        return '<div class="peek-result">已查：' + esc(mpName(mp.peekInfo.target)) +
+          '还剩 ' + mp.peekInfo.count + ' 颗</div>';
+      }
+      // 砰砰在屏幕中央：中性配色，不带攻击色、不绑窗口
+      function mpCenterPong() {
+        sfx('pong', { pitch: 135 + Math.random() * 50 });
+        if (reducedMotion()) return;
+        var cx = window.innerWidth / 2, cy = window.innerHeight * 0.42;
+        var el = fxEl('fx-pong', cx - 34, cy - 34, 68, null, '砰', '#8f1d22');
+        el.animate([
+          { transform: 'scale(.55) rotate(-6deg)', opacity: 0 },
+          { transform: 'scale(1.15) rotate(3deg)', opacity: 1, offset: 0.35 },
+          { transform: 'scale(1.35) rotate(0deg)', opacity: 0 }
+        ], { duration: 460, easing: 'ease-out' }).onfinish = function () { el.remove(); };
+        var ring = fxEl('fx-ring', cx - 26, cy - 26, 52, null);
+        ring.animate([
+          { transform: 'scale(.6)', opacity: .9 },
+          { transform: 'scale(2.2)', opacity: 0 }
+        ], { duration: 500, easing: 'ease-out' }).onfinish = function () { ring.remove(); };
+        var palette = ['#8f1d22', '#e9b44c', '#fff7e3'];
+        for (var i = 0; i < 7; i++) {
+          (function (i) {
+            var ang = (Math.PI * 2 * i) / 7 + Math.random() * 0.6;
+            var dist = 44 + Math.random() * 34;
+            var star = fxEl('fx-star', cx - 7, cy - 7, 15, null, '✦', palette[i % palette.length]);
+            star.animate([
+              { transform: 'translate(0,0)', opacity: 1 },
+              { transform: 'translate(' + Math.cos(ang) * dist + 'px,' +
+                (Math.sin(ang) * dist - 10) + 'px)', opacity: 0 }
+            ], { duration: 440 + Math.random() * 180, easing: 'cubic-bezier(.2,.8,.4,1)' })
+              .onfinish = function () { star.remove(); };
+          })(i);
+        }
+      }
       var MP_NAMES = ['你', '豆豆', '糖糖', '团团', '圆圆'];
 
       function mpTimeout(fn, ms) {
@@ -3874,10 +4057,12 @@
         closeSwapModal(); plateTaps.n = 0;
         mpReplayStep = -1;
         mpAuto = null;
+        mpPeekPending = -1;
         mp = {
           count: n, online: onlineMode || null,
           gameId: 'g' + Date.now() + '-' + Math.floor(Math.random() * 1e9),
-          phase: 'attack', turn: 0, attackSeq: 0,
+          phase: 'attack', turn: 0, attackSeq: 0, turnId: 1,
+          peekInfo: null, pendingPeek: null,
           players: MP_NAMES.slice(0, n).map(function (name, i) {
             var m = meta && meta[i];
             return {
@@ -3894,7 +4079,8 @@
         mp.initialBeans = mp.players.map(function (p) { return p.beans.slice(); });
         mp.message = (n === 2 ? '双人决斗开打！' : n + ' 人混战开打！') +
           '你先攻：' + (n === 2 ? '选攻击颜色。' : '先选一个目标，再选攻击颜色。');
-        mp.sub = '每人 20 颗随机排列藏好。20 秒内选好，超时系统随机选目标和颜色。';
+        mp.sub = '每人 20 颗随机排列藏好。20 秒内选好，超时系统随机选目标和颜色。' +
+          (n >= 3 ? '你的回合可消耗1颗豆查一人剩余。' : '');
         render();
         mpScheduleTurn();
       }
@@ -3937,6 +4123,20 @@
               target = others[Math.floor(Math.random() * others.length)];
             }
             var color = COLOR_IDS[Math.floor(Math.random() * COLOR_IDS.length)];
+            // 机器人偶尔也查剩余：悄悄消耗自己 1 颗，结果只有它自己知道，
+            // 查到对方剩得少就盯着打，剩得多就换个目标
+            if (mp.count >= 3 && mp.players[attacker].beans.length >= 7 &&
+                Math.random() < 0.18) {
+              var peekT = others[Math.floor(Math.random() * others.length)];
+              var peeked = mpPeek(attacker, peekT);
+              if (peeked) {
+                if (peeked.count <= 6) target = peekT;
+                else if (peeked.count >= 12 && others.length > 1) {
+                  var rest = others.filter(function (i) { return i !== peekT; });
+                  target = rest[Math.floor(Math.random() * rest.length)];
+                }
+              }
+            }
             sfx('attack');
             mpAttack(attacker, target, color);
           }, 1100 + Math.random() * 700);
@@ -3974,7 +4174,10 @@
           sfx('attack');
           var msg = '时间到，系统替' + (attacker === 0 ? '你' : mpName(attacker)) +
             '攻击' + mpName(target) + '的「' + colorById[color].name + '」色';
-          toast(msg);
+          // 旁观者只知道有人超时攻击，不知道打谁、什么色
+          toast(mpInvolved(attacker, target)
+            ? msg
+            : '时间到，系统替' + mpName(attacker) + '攻击');
           if (mp.online === 'host' && attacker !== 0) olSendToSeat(attacker, { t: 'toast', msg: msg });
           mpAttack(attacker, target, color);
         };
@@ -3987,13 +4190,16 @@
         if (!mp.players[target].alive || target === attacker) return;
         if (mpCountdownId) { clearTimeout(mpCountdownId); mpCountdownId = null; }
         closeSwapModal(); plateTaps.n = 0;
+        confirmKind = null;
         mp.attackSeq += 1;
         var snapshot = mp.players[target].beans.slice();
         mp.currentAttack = {
           attacker: attacker, target: target, color: color, claimed: [],
           correctCount: correctEatCount(snapshot, color), snapshot: snapshot,
+          peek: mp.pendingPeek || null,
           seq: mp.attackSeq, startedAt: Date.now()
         };
+        mp.pendingPeek = null;
         mp.phase = 'defend';
         var cname = colorById[color].name;
         mp.message = mpName(attacker) + ' 攻击' + mpName(target) + '的「' + cname + '」色！';
@@ -4006,7 +4212,7 @@
         } else if (target === 0) {
           mpAuto = { manual: false };
           render();
-          if (mp.online === 'host') mpStartPong(0);
+          mpStartPong(0); // 多人时所有人屏幕中央一起砰，防守者也不例外
           mpTimeout(mpAutoStep, 650);
         } else {
           // 联机客人防守：豆子在他自己手机上消失，房主只转发砰砰声节奏，
@@ -4020,14 +4226,22 @@
       // 本机不是防守者就本地响；联机时转发给其他客人（防守者本人不收）。
       function mpStartPong(targetSeat) {
         var atk = mp.currentAttack;
+        if (!atk || atk.pongStarted) return; // 同一攻只起一条砰砰节奏
+        atk.pongStarted = true;
         var beat = function () {
           if (!mp || mp.currentAttack !== atk || mp.phase !== 'defend') return;
-          if (targetSeat !== 0) {
-            sfx('pong', { pitch: 135 + Math.random() * 50 });
-            mpShakeFrame(targetSeat);
-          }
-          if (mp.online === 'host') {
-            olBroadcast({ t: 'beat', seat: targetSeat }, targetSeat);
+          if (mpBlind()) {
+            // 中央砰砰：所有人一起响，不绑窗口、不带目标信息
+            mpCenterPong();
+            if (mp.online === 'host') olBroadcast({ t: 'beat' });
+          } else {
+            if (targetSeat !== 0) {
+              sfx('pong', { pitch: 135 + Math.random() * 50 });
+              mpShakeFrame(targetSeat);
+            }
+            if (mp.online === 'host') {
+              olBroadcast({ t: 'beat', seat: targetSeat }, targetSeat);
+            }
           }
           mpTimeout(beat, 420 + Math.random() * 200);
         };
@@ -4041,9 +4255,18 @@
             mpDefendWatchdog(targetSeat, 60000);
             return;
           }
-          toast(mpName(targetSeat) + '没动静，系统替他吃完这一轮');
-          if (mp.online === 'host') {
-            olBroadcast({ t: 'toast', msg: mpName(targetSeat) + '没动静，系统替他吃完这一轮' });
+          var atkSeat = mp.currentAttack ? mp.currentAttack.attacker : -1;
+          toast(mpInvolved(atkSeat, targetSeat)
+            ? mpName(targetSeat) + '没动静，系统替他吃完这一轮'
+            : '有人没动静，系统替他吃完这一轮');
+          if (mp.online === 'host' && ol && ol.seats) {
+            ol.seats.forEach(function (x, i) {
+              if (i === 0) return;
+              var involvedSeat = !mpBlind() || i === atkSeat || i === targetSeat;
+              olSendToSeat(i, { t: 'toast', msg: involvedSeat
+                ? mpName(targetSeat) + '没动静，系统替他吃完这一轮'
+                : '有人没动静，系统替他吃完这一轮' });
+            });
           }
           mpBotDefend();
         }, ms);
@@ -4167,6 +4390,7 @@
           claimedCount: atk.claimed.length, claimed: atk.claimed.slice(),
           correctCount: atk.correctCount, snapshot: atk.snapshot.slice(),
           monitored: false, cheat: null, revealed: null, stopper: null,
+          peek: atk.peek || null,
           penaltyCount: 0, penaltyEaten: [],
           dwellMs: Date.now() - atk.startedAt, outcome: 'pending'
         };
@@ -4209,10 +4433,10 @@
             var dwellSec = (lr.dwellMs == null ? 2000 : lr.dwellMs) / 1000;
             var p = Math.max(0.05, Math.min(0.6, 0.68 - (dwellSec / 0.5) * 0.075));
             if (mpMonitorAllowed(lr) && Math.random() < p) {
-              sfx('suspense'); flashScreen(0.45);
+              if (mpInvolved(lr.attacker, lr.target)) { sfx('suspense'); flashScreen(0.45); }
               mpMonitor();
             } else {
-              sfx('trust');
+              if (mpInvolved(lr.attacker, lr.target)) sfx('trust');
               mpTrust();
             }
           }, atkP.kind === 'bot' ? 1400 + Math.random() * 600 : 6000);
@@ -4253,7 +4477,11 @@
       }
       function mpAdvanceTurn(fromAttacker) {
         if (!mp || mp.phase === 'finished') return;
+        // 按座位顺序轮转，不传给被攻方，免得从下一攻是谁反推上一攻打了谁
         mp.turn = mpNextAlive(fromAttacker);
+        mp.turnId = (mp.turnId || 1) + 1;
+        mp.peekInfo = null;
+        mp.pendingPeek = null;
         mp.phase = 'attack';
         selectedAttack = '';
         if (mp.turn === 0) {
@@ -4327,7 +4555,7 @@
         mp.phase = 'monitor_result';
         render();
         setTimeout(function () {
-          if (mp && mp.phase === 'monitor_result') {
+          if (mp && mp.phase === 'monitor_result' && mpInvolved(lr.attacker, lr.target)) {
             sfx(lr.cheat ? 'alarm' : 'deflate');
             if (lr.cheat) flashScreen(0.35);
           }
@@ -4349,6 +4577,9 @@
         var lr = mp.lastRound;
         if (lr.cheat && mp.players[lr.attacker].alive) {
           mp.turn = lr.attacker;
+          mp.turnId = (mp.turnId || 1) + 1;
+          mp.peekInfo = null;
+          mp.pendingPeek = null;
           mp.phase = 'attack';
           selectedAttack = '';
           mp.message = mpName(lr.attacker) + '获得攻击奖励，再攻一次！';
@@ -4391,9 +4622,13 @@
         if (mp.phase === 'attack' && mp.turn === idx) return '<span class="col-role">攻击</span>';
         if (mp.phase === 'defend' && mp.currentAttack) {
           if (mp.currentAttack.attacker === idx) return '<span class="col-role">攻击</span>';
-          if (mp.currentAttack.target === idx) return '<span class="col-role">吃豆中</span>';
+          if (mp.currentAttack.target === idx &&
+              mpInvolved(mp.currentAttack.attacker, mp.currentAttack.target)) {
+            return '<span class="col-role">吃豆中</span>';
+          }
         }
-        if (mp.phase === 'trust' && mp.lastRound && mp.lastRound.target === idx) {
+        if (mp.phase === 'trust' && mp.lastRound && mp.lastRound.target === idx &&
+            mpInvolved(mp.lastRound.attacker, mp.lastRound.target)) {
           return '<span class="col-role">已停下</span>';
         }
         return '';
@@ -4426,7 +4661,8 @@
         var p = mp.players[idx];
         var lr = mp.lastRound;
         var revealing = lr && lr.monitored && lr.target === idx &&
-          (mp.phase === 'monitor_result' || mp.phase === 'finished');
+          (mp.phase === 'finished' ||
+           (mp.phase === 'monitor_result' && mpInvolved(lr.attacker, lr.target)));
         if (frame) return slotsHtml(frame[idx], false);
         if (revealing && mp.phase === 'monitor_result') return mpRevealHtml(lr);
         if (mp.phase === 'finished') {
@@ -4446,7 +4682,9 @@
         var active = p.alive && (
           (mp.phase === 'attack' && mp.turn === idx) ||
           (mp.phase === 'defend' && mp.currentAttack &&
-            (mp.currentAttack.attacker === idx || mp.currentAttack.target === idx)) ||
+            (mp.currentAttack.attacker === idx ||
+             (mp.currentAttack.target === idx &&
+              mpInvolved(mp.currentAttack.attacker, mp.currentAttack.target)))) ||
           (mp.phase === 'finished' && mp.winner === idx));
         var targetable = mp.phase === 'attack' && mp.turn === 0 && idx !== 0 && p.alive;
         var countText = '';
@@ -4474,6 +4712,12 @@
         }];
         mp.history.forEach(function (h) {
           var prev = frames[frames.length - 1].beans;
+          if (h.peek) {
+            var peekedBeans = prev.map(function (b) { return b.slice(); });
+            peekedBeans[h.peek.seat] = prev[h.peek.seat].slice(1);
+            frames.push({ beans: peekedBeans, entry: h, kind: 'peek' });
+            prev = peekedBeans;
+          }
           var next = prev.map(function (b) { return b.slice(); });
           var net = (h.monitored && h.cheat) ? h.correctCount : h.claimedCount;
           next[h.target] = h.snapshot.slice(net);
@@ -4487,6 +4731,11 @@
       function mpReplayCaption(frames, step) {
         if (step <= 0) return '开局：' + mp.count + ' 人各 20 颗，颜色全公开。接下来每一步，消失的豆都会标出来。';
         var h = frames[step].entry;
+        if (frames[step].kind === 'peek' && h.peek) {
+          return '第 ' + step + ' 步：' + mpName(h.peek.seat) +
+            '消耗自己最底下1颗豆，查了' + mpName(h.peek.target) + '的剩余，当时' +
+            mpName(h.peek.target) + '还剩 ' + h.peek.count + ' 颗。';
+        }
         var atk = mpName(h.attacker), def = mpName(h.target);
         var cname = colorById[h.color].name;
         var net = (h.monitored && h.cheat) ? h.correctCount : h.claimedCount;
@@ -4557,6 +4806,9 @@
           '<span class="pill">还剩 ' + mpAlive().length + ' 人</span>';
         var atkColor = atk ? atk.color
           : ((phase === 'trust' || phase === 'monitor_result') && lr ? lr.color : null);
+        var colorInvolved = atk ? mpInvolved(atk.attacker, atk.target)
+          : (lr ? mpInvolved(lr.attacker, lr.target) : true);
+        if (!colorInvolved) atkColor = null;
         if (atkColor) {
           var cc = colorById[atkColor];
           pills += '<span class="pill atk" style="background:' + cc.hex +
@@ -4570,8 +4822,9 @@
           pills += '<span class="pill countdown' + (leftSec <= 2 ? ' urgent' : '') +
             '" id="mpCountdownPill">⏱ ' + leftSec + ' 秒</span>';
         }
-        statusEl.innerHTML = '<div class="msg">' + esc(mp.message) + '</div>' +
-          (mp.sub ? '<div class="sub">' + esc(mp.sub) + '</div>' : '') +
+        var dispMsg = mpDisplayMessage();
+        statusEl.innerHTML = '<div class="msg">' + esc(dispMsg[0]) + '</div>' +
+          (dispMsg[1] ? '<div class="sub">' + esc(dispMsg[1]) + '</div>' : '') +
           '<div class="meta">' + pills + '</div>';
         // 棋盘
         var frames = phase === 'finished' ? mpReplayFrames() : null;
@@ -4607,9 +4860,31 @@
         document.getElementById('replayWrap').innerHTML = '';
         document.getElementById('controls').innerHTML = mpControlsHtml(frames);
         document.getElementById('rulesFold').style.display = 'none';
-        // 举报确认框
+        // 举报 / 查剩余确认框
         var ov = document.getElementById('modalOverlay');
-        if (confirmKind === 'monitor' && phase === 'trust' && lr && lr.attacker === 0) {
+        if (confirmKind === 'peek' && !(phase === 'attack' && mp.turn === 0)) {
+          confirmKind = null; // 超时已攻击，查剩余弹窗作废
+        }
+        if (confirmKind === 'peek' && phase === 'attack' && mp.turn === 0) {
+          var peekChips = mp.players.map(function (p, i) { return i; }).slice(1)
+            .filter(function (i) { return mp.players[i].alive; }).map(function (i) {
+              return '<button type="button" class="target-chip' +
+                (mpPeekTarget === i ? ' selected' : '') +
+                '" data-action="mpPeekTarget" data-idx="' + i + '">' +
+                esc(mpName(i)) + '</button>';
+            }).join('');
+          ov.innerHTML = '<div class="modal">' +
+            '<h2 id="modalTitle">消耗1颗豆，查剩余？</h2>' +
+            '<p class="small">消耗你最底下1颗豆，查一位玩家还剩几颗（只看颗数）。' +
+              '每轮只能查一次，结果只有你看到。倒计时继续走。</p>' +
+            '<div class="target-chips">' + peekChips + '</div>' +
+            '<div class="stack">' +
+              '<button type="button" class="btn primary" data-action="mpPeekConfirm">' +
+                '确认消耗，查' + esc(mpName(mpPeekTarget)) + '剩余</button>' +
+              '<button type="button" class="btn" data-action="cancelConfirm">算了，不查</button>' +
+            '</div></div>';
+          ov.classList.add('show');
+        } else if (confirmKind === 'monitor' && phase === 'trust' && lr && lr.attacker === 0) {
           ov.innerHTML = '<div class="modal">' +
             '<div class="cam-mini"><span style="display:block;width:64px">' + cameraSvg() + '</span></div>' +
             '<h2 id="modalTitle">举报查看监控？</h2>' +
@@ -4638,7 +4913,13 @@
           var replayHtml = '';
           if (frames && frames.length > 1) {
             var goneHtml = '';
-            if (inReplay && stepNow > 0) {
+            if (inReplay && stepNow > 0 && frames[stepNow].kind === 'peek' &&
+                frames[stepNow].entry.peek) {
+              var ph = frames[stepNow].entry.peek;
+              goneHtml = '<div class="gone-row"><span>' + esc(mpName(ph.seat)) + '消耗</span>' +
+                (ph.eaten ? '<span class="gone">' + colorById[ph.eaten].name + '</span>' : '') +
+                '<span>· 查了' + esc(mpName(ph.target)) + '剩余</span></div>';
+            } else if (inReplay && stepNow > 0) {
               var h = frames[stepNow].entry;
               var net = (h.monitored && h.cheat) ? h.correctCount : h.claimedCount;
               var gone = h.snapshot.slice(0, net);
@@ -4702,6 +4983,10 @@
               '</div>' +
             '</div></div>';
         }
+        if (phase === 'monitor_result' && lr && !mpInvolved(lr.attacker, lr.target)) {
+          return '<div class="panel waiting">' + esc(mpName(lr.attacker)) +
+            '<span class="dots"></span></div>';
+        }
         if (phase === 'monitor_result' && lr) {
           var detail = lr.cheat
             ? '卷轴揭开：' + mpName(lr.target) + '本轮应吃 ' + lr.correctCount +
@@ -4749,6 +5034,20 @@
               (selectedAttack
                 ? '攻击' + esc(mpName(mp.selectedTarget)) + '的「' + colorById[selectedAttack].name + '」色！'
                 : '先选目标和攻击颜色') + '</button>' +
+            (mp.count >= 3
+              ? (mpPeekUsed()
+                  ? mpPeekResultHtml()
+                  : '<div class="peek-row">' +
+                      '<button type="button" class="btn" data-action="mpPeekAsk"' +
+                        (mpCanPeek() ? '' : ' disabled') + '>' +
+                        (mpPeekPending === mp.turnId ? '正在查…' : '消耗1颗豆，查剩余') +
+                      '</button>' +
+                      '<p class="peek-note">' +
+                        (mp.players[0].beans.length < 2
+                          ? '只剩1颗了，不能再消耗。'
+                          : '每轮一次，只看颗数，结果只有你看到。') +
+                      '</p></div>')
+              : '') +
           '</div>';
         }
         if (phase === 'attack') {
@@ -4790,13 +5089,17 @@
             '</div></div>';
         }
         if (phase === 'defend' && atk) {
+          if (!mpInvolved(atk.attacker, atk.target)) {
+            return '<div class="panel waiting">' + esc(mpName(atk.attacker)) +
+              ' 正在攻击<span class="dots"></span></div>';
+          }
           return '<div class="panel waiting">' + esc(mpName(atk.target)) +
-            '正在吃豆……听砰砰声猜它吃了几颗</div>';
+            '正在吃豆……听砰砰声猜它吃了几颗</div>' + mpPeekResultHtml();
         }
         if (phase === 'trust' && lr && lr.attacker === 0) {
           return '<div class="panel">' +
             '<h2>这一轮结束了</h2>' +
-            '<p>' + esc(mpName(lr.target)) + '停下了。</p>' +
+            '<p>' + esc(mpName(lr.target)) + '停下了。</p>' + mpPeekResultHtml() +
             '<button type="button" class="btn primary" data-action="mpTrust">继续</button>' +
           '</div>';
         }
@@ -5234,14 +5537,17 @@
             for (var i = 0; i < n; i++) atk.claimed.push(p.beans.shift());
             mpFinishDefend();
           }
+        } else if (data.action === 'peek') {
+          // 裁判校验后消耗查询者的豆，结果只随他自己的视图下发
+          if (mpPeek(seat, parseInt(data.target, 10))) render();
         } else if (data.action === 'trust') {
           if (mp.phase === 'trust' && mp.lastRound && mp.lastRound.attacker === seat) {
-            sfx('trust');
+            if (mpInvolved(seat, mp.lastRound.target)) sfx('trust');
             mpTrust();
           }
         } else if (data.action === 'monitor') {
           if (mp.phase === 'trust' && mp.lastRound && mp.lastRound.attacker === seat) {
-            sfx('suspense'); flashScreen(0.45);
+            if (mpInvolved(seat, mp.lastRound.target)) { sfx('suspense'); flashScreen(0.45); }
             mpMonitor();
           }
         } else if (data.action === 'ack') {
@@ -5258,6 +5564,17 @@
       function olSanitizeRound(h, loc, finished, viewerSeat) {
         if (!h) return null;
         var mon = !!h.monitored;
+        // 多人时旁观者连目标/颜色/举报结果都不下发；终局才全公开
+        var involved = finished || mp.count === 2 ||
+          viewerSeat === h.attacker || viewerSeat === h.target;
+        if (!involved) {
+          return {
+            seq: h.seq, attacker: loc[h.attacker], target: null, color: null,
+            monitored: false, cheat: null, revealed: null, correctCount: null,
+            claimedCount: null, claimed: null, snapshot: null,
+            penaltyCount: 0, penaltyEaten: [], outcome: null, peek: null
+          };
+        }
         return {
           seq: h.seq, attacker: loc[h.attacker], target: loc[h.target],
           color: h.color, monitored: mon,
@@ -5270,7 +5587,12 @@
           penaltyCount: mon ? h.penaltyCount : 0,
           penaltyEaten: finished ? h.penaltyEaten.slice()
             : (mon && h.attacker === viewerSeat ? h.penaltyEaten.slice() : []),
-          outcome: h.outcome
+          outcome: h.outcome,
+          // 查剩余记录只给查询者本人，终局复盘才公开
+          peek: h.peek && (finished || viewerSeat === h.peek.seat)
+            ? { seat: loc[h.peek.seat], target: loc[h.peek.target],
+                count: h.peek.count, eaten: h.peek.eaten }
+            : null
         };
       }
       function olViewFor(seat) {
@@ -5283,6 +5605,12 @@
         return {
           count: n, online: 'guest', gameId: mp.gameId,
           phase: mp.phase, turn: loc[mp.turn], attackSeq: mp.attackSeq,
+          turnId: mp.turnId,
+          peekInfo: mp.peekInfo && mp.peekInfo.seat === seat
+            ? { seat: 0, target: loc[mp.peekInfo.target],
+                count: mp.peekInfo.count, turnId: mp.peekInfo.turnId }
+            : null,
+          pendingPeek: null,
           players: order.map(function (real) {
             var p = mp.players[real];
             return {
@@ -5297,11 +5625,15 @@
             ? mp.history.map(function (h) { return olSanitizeRound(h, loc, true, seat); })
             : [],
           elimOrder: mp.elimOrder.map(function (x) { return loc[x]; }),
-          currentAttack: atk ? {
-            attacker: loc[atk.attacker], target: loc[atk.target],
-            color: atk.color, seq: atk.seq,
-            claimed: atk.target === seat ? [] : null, correctCount: null
-          } : null,
+          currentAttack: atk ? (function () {
+            var involved = mp.count === 2 || seat === atk.attacker || seat === atk.target;
+            return {
+              attacker: loc[atk.attacker],
+              target: involved ? loc[atk.target] : null,
+              color: involved ? atk.color : null, seq: atk.seq,
+              claimed: atk.target === seat ? [] : null, correctCount: null
+            };
+          })() : null,
           lastRound: olSanitizeRound(mp.lastRound, loc, finished, seat),
           winner: mp.winner == null ? null : loc[mp.winner],
           selectedTarget: 1,
@@ -5317,12 +5649,17 @@
         if (phase === 'attack') {
           if (mp.turn === seat) {
             return ['轮到你攻击：' + (mp.count === 2 ? '选攻击颜色。' : '先选目标，再选颜色。'),
-              '20 秒内选好，超时系统随机选目标和颜色。'];
+              '20 秒内选好，超时系统随机选目标和颜色。' +
+              (mp.count >= 3 ? '可消耗1颗豆查一人剩余。' : '')];
           }
           return ['轮到' + name(mp.turn) + '攻击……',
             mp.players[seat].alive ? '' : '你已出局，观战中。'];
         }
         if (phase === 'defend' && atk) {
+          if (mp.count >= 3 && seat !== atk.attacker && seat !== atk.target) {
+            return [name(atk.attacker) + ' 正在攻击……',
+              mp.players[seat].alive ? '' : '你已出局，观战中。'];
+          }
           var cname = colorById[atk.color].name;
           return [name(atk.attacker) + ' 攻击' + name(atk.target) + '的「' + cname + '」色！',
             atk.target === seat
@@ -5330,8 +5667,17 @@
               : name(atk.target) + '的豆正在从下往上消失，吃到' + cname + '色为止……'];
         }
         if (phase === 'trust' && lr) {
+          if (mp.count >= 3 && seat !== lr.attacker && seat !== lr.target) {
+            return [name(lr.attacker) + ' ……',
+              mp.players[seat].alive ? '' : '你已出局，观战中。'];
+          }
           return [name(lr.target) + '停下了。',
             lr.attacker === seat ? '' : name(lr.attacker) + '……'];
+        }
+        if (phase === 'monitor_result' && lr && mp.count >= 3 &&
+            seat !== lr.attacker && seat !== lr.target) {
+          return [name(lr.attacker) + ' ……',
+            mp.players[seat].alive ? '' : '你已出局，观战中。'];
         }
         if (phase === 'finished') {
           return [mp.winner === seat
@@ -5451,7 +5797,9 @@
         } else if (data.t === 'view') {
           olApplyView(data.view);
         } else if (data.t === 'beat') {
-          if (mp && mp.seatMap) {
+          if (mp && mp.count >= 3) {
+            mpCenterPong(); // 中央砰砰，不带目标信息
+          } else if (mp && mp.seatMap && data.seat != null) {
             var localIdx = mp.seatMap.indexOf(data.seat);
             if (localIdx > 0) {
               sfx('pong', { pitch: 135 + Math.random() * 50 });
@@ -5524,6 +5872,7 @@
         var prevMonitorSeq = mp && mp.lastRound && mp.lastRound.monitored
           ? mp.lastRound.seq : -1;
         var keepTarget = mp ? mp.selectedTarget : 1;
+        var prevPeekTurnId = mp && mp.peekInfo ? mp.peekInfo.turnId : -1;
         if (isNewGame) {
           mpGen += 1;
           mpClearTimers();
@@ -5558,6 +5907,12 @@
           mpTimeout(mpAutoStep, 650);
         }
         if (mp.phase !== 'defend') mpAuto = null;
+        if (mp.peekInfo && mp.peekInfo.turnId !== prevPeekTurnId) {
+          mpPeekPending = -1;
+          sfx('ding');
+          toast(mp.players[mp.peekInfo.target].name + '还剩 ' + mp.peekInfo.count + ' 颗');
+        }
+        if (mp.phase !== 'attack') mpPeekPending = -1;
         // 自己被举报：眼睛卷轴警告
         if (mp.lastRound && mp.lastRound.monitored && mp.lastRound.target === 0 &&
             mp.lastRound.seq !== prevMonitorSeq &&
